@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оценка активов склада — Alfa-Omega LLC</title> <meta name="robots" content="noindex, nofollow">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #191919;
+      color: #ebebeb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px 20px;
+    }
+    .header {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+    .subheader {
+      font-size: 12px;
+      color: #9b9b9b;
+      margin-bottom: 8px;
+    }
+    #chart {
+      width: 100%;
+      flex: 1;
+      min-height: 360px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">Оценка стоимости инвентаря по категориям</div>
+    <div class="subheader">338 учтённых позиций • Итоговая оценка активов склада</div>
+    <div id="chart"></div>
+  </div>
+
+  <script>
+    const inventoryData = [
+      { name: "Декор и Оформление", value: 2334.70, items: 110 },
+      { name: "Посуда и Кейтринг", value: 1711.20, items: 51 },
+      { name: "Игры и Спорт", value: 1177.85, items: 69 },
+      { name: "Канцелярия", value: 344.40, items: 62 },
+      { name: "Техника и Электроника", value: 173.00, items: 9 },
+      { name: "Хозтовары", value: 160.30, items: 15 },
+      { name: "Текстиль и Форма", value: 130.60, items: 22 }
+    ];
+
+    const colors = [
+      "#E16259",
+      "#D9730D",
+      "#2EAADC",
+      "#0F7B6C",
+      "#9065B0",
+      "#DFAB01",
+      "#AD1A72"
+    ];
+
+    const chartDom = document.getElementById("chart");
+    const myChart = echarts.init(chartDom);
+
+    const option = {
+      backgroundColor: "#191919",
+      color: colors,
+      tooltip: {
+        trigger: "item",
+        backgroundColor: "#252525",
+        borderColor: "#373737",
+        borderWidth: 1,
+        padding: [10, 14],
+        textStyle: { color: "#ebebeb", fontSize: 13 },
+        formatter: function (params) {
+          const item = inventoryData[params.dataIndex];
+          const formattedVal = item.value.toLocaleString("ru-RU", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          });
+          return `
+            <div style="font-weight:600;margin-bottom:4px;color:#fff;">${item.name}</div>
+            <div>Стоимость: <b>${formattedVal} AZN</b></div>
+            <div>Доля склада: <b>${params.percent}%</b></div>
+            <div style="color:#9b9b9b;font-size:12px;margin-top:2px;">Позиций в категории: ${item.items}</div>
+          `;
+        }
+      },
+      legend: {
+        orient: "vertical",
+        right: "2%",
+        top: "middle",
+        icon: "roundRect",
+        itemWidth: 12,
+        itemHeight: 12,
+        itemGap: 14,
+        textStyle: {
+          color: "#d4d4d4",
+          fontSize: 13,
+          rich: {
+            name: { color: "#ebebeb", fontWeight: 500, width: 175 },
+            val: { color: "#9b9b9b", fontWeight: 400 }
+          }
+        },
+        formatter: function (name) {
+          const found = inventoryData.find(d => d.name === name);
+          if (!found) return name;
+          const valStr = found.value.toLocaleString("ru-RU", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          });
+          return `{name|${name}} {val|${valStr} AZN}`;
+        }
+      },
+      title: {
+        text: "6 032,05 AZN",
+        subtext: "Общая стоимость",
+        left: "27%",
+        top: "43%",
+        textAlign: "center",
+        textStyle: {
+          color: "#ffffff",
+          fontSize: 21,
+          fontWeight: 700
+        },
+        subtextStyle: {
+          color: "#9b9b9b",
+          fontSize: 12
+        }
+      },
+      series: [
+        {
+          name: "Категории",
+          type: "pie",
+          radius: ["54%", "80%"],
+          center: ["27.5%", "50%"],
+          avoidLabelOverlap: true,
+          itemStyle: {
+            borderRadius: 6,
+            borderColor: "#191919",
+            borderWidth: 3
+          },
+          label: { show: false },
+          emphasis: {
+            scale: true,
+            scaleSize: 5,
+            label: { show: false }
+          },
+          data: inventoryData
+        }
+      ]
+    };
+
+    myChart.setOption(option);
+    window.addEventListener("resize", () => myChart.resize());
+  </script>
+</body>
+</html>
