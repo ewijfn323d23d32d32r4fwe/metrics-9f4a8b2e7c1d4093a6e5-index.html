@@ -103,11 +103,9 @@
       position: relative;
       width: 45%;
       height: 100%;
-      min-width: 210px;
+      min-width: 180px;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      container-type: size;
     }
     #chart {
       width: 100%;
@@ -115,28 +113,31 @@
     }
     .donut-center {
       position: absolute;
-      inset: 0;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48cqmin;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       pointer-events: none;
       text-align: center;
-      padding: 0 24%;
       user-select: none;
     }
     .donut-total {
-      font-size: clamp(13px, 1.8vw, 20px);
+      font-size: clamp(11px, 6.6cqmin, 24px);
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: #ffffff;
-      line-height: 1.2;
+      line-height: 1.15;
       white-space: nowrap;
     }
     .donut-label {
-      font-size: clamp(10px, 1.05vw, 12px);
+      font-size: clamp(9px, 3.8cqmin, 14px);
       color: #9b9b9b;
-      margin-top: 3px;
-      line-height: 1.2;
+      margin-top: 1.2cqmin;
+      line-height: 1.15;
       white-space: nowrap;
     }
     .side-panel {
